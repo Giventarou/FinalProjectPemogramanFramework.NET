@@ -18,8 +18,25 @@ namespace DailyFinanceApp
             btnSavings.Click += (s, e) => LoadPage(new ucSavings());
             btnLog.Click += (s, e) => LoadPage(new ucLog());
             btnReport.Click += (s, e) => LoadPage(new ucReport());
+            btnSettings.Click += (s, e) => LoadPage(new ucSettings());
 
-            LoadPage(new ucDashboard());
+            if (Session.IsAdmin)
+            {
+                // Admin hanya mengelola akun dan aktivitas sistem
+                btnDashboard.Visible = false;
+                btnWallet.Visible = false;
+                btnCategory.Visible = false;
+                btnTransaction.Visible = false;
+                btnBudget.Visible = false;
+                btnSavings.Visible = false;
+                btnReport.Visible = false;
+                btnLog.Visible = false;
+                LoadPage(new ucSettings());
+            }
+            else
+            {
+                LoadPage(new ucDashboard());
+            }
         }
 
         private void LoadPage(UserControl page)

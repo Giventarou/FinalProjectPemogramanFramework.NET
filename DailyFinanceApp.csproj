@@ -156,6 +156,12 @@
     <Compile Include="Pages\ucSavings.Designer.cs">
       <DependentUpon>ucSavings.cs</DependentUpon>
     </Compile>
+    <Compile Include="Pages\ucSettings.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\ucSettings.Designer.cs">
+      <DependentUpon>ucSettings.cs</DependentUpon>
+    </Compile>
     <Compile Include="Pages\ucTransaction.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -199,6 +205,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Pages\ucSavings.resx">
       <DependentUpon>ucSavings.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\ucSettings.resx">
+      <DependentUpon>ucSettings.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Pages\ucTransaction.resx">
       <DependentUpon>ucTransaction.cs</DependentUpon>
