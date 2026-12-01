@@ -6,6 +6,10 @@ namespace DailyFinanceApp.Forms
 {
     public partial class RegisterForm : Form
     {
+        // Kode rahasia untuk mendaftar sebagai Admin. Ganti sesuai keinginan.
+        // Catatan: untuk aplikasi sungguhan kode ini disimpan di konfigurasi server.
+        private const string AdminSecretCode = "ADMIN2026";
+
         // Kategori bawaan untuk akun baru: { nama, tipe }
         private static readonly string[,] DefaultCategories =
         {
@@ -21,6 +25,19 @@ namespace DailyFinanceApp.Forms
         public RegisterForm()
         {
             InitializeComponent();
+
+            cmbRole.SelectedIndex = 0;
+            UpdateAdminCodeVisibility();
+            cmbRole.SelectedIndexChanged += (s, e) => UpdateAdminCodeVisibility();
+        }
+
+        // Kolom Kode Admin hanya tampil kalau memilih Admin
+        private void UpdateAdminCodeVisibility()
+        {
+            bool isAdmin = cmbRole.Text == "Admin";
+            lblAdminCode.Visible = isAdmin;
+            txtAdminCode.Visible = isAdmin;
+            if (!isAdmin) txtAdminCode.Clear();
         }
 
         private void btnRegister_Click(object sender, EventArgs e)
@@ -43,6 +60,15 @@ namespace DailyFinanceApp.Forms
             if (txtPassword.Text != txtConfirm.Text)
             {
                 MessageBox.Show("Konfirmasi password tidak sama.");
+                return;
+            }
+
+            string role = cmbRole.Text == "Admin" ? "Admin" : "User";
+
+            if (role == "Admin" && txtAdminCode.Text != AdminSecretCode)
+            {
+                MessageBox.Show("Kode Admin salah. Pendaftaran sebagai Admin ditolak.");
+                txtAdminCode.Focus();
                 return;
             }
 
@@ -71,12 +97,13 @@ namespace DailyFinanceApp.Forms
                         int userId;
 
                         using (var cmd = new MySqlCommand(
-                            "INSERT INTO users (name, username, password_hash) " +
-                            "VALUES (@name, @username, @hash)", conn, tx))
+                            "INSERT INTO users (name, username, password_hash, role) " +
+                            "VALUES (@name, @username, @hash, @role)", conn, tx))
                         {
                             cmd.Parameters.AddWithValue("@name", txtName.Text.Trim());
                             cmd.Parameters.AddWithValue("@username", txtUsername.Text.Trim());
                             cmd.Parameters.AddWithValue("@hash", PasswordHelper.Hash(txtPassword.Text));
+                            cmd.Parameters.AddWithValue("@role", role);
                             cmd.ExecuteNonQuery();
                             userId = (int)cmd.LastInsertedId;
                         }
